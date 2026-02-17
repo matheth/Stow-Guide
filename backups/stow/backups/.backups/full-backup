@@ -1,0 +1,114 @@
+[apps/update-manager]
+first-run=false
+launch-count=1
+launch-time=int64 1632324716
+
+[com/ubuntu/update-notifier]
+release-check-time=uint32 1632324708
+
+[org/gnome/control-center]
+last-panel='keyboard'
+
+[org/gnome/deja-dup]
+backend='google'
+prompt-check='2021-09-22T15:34:47+00'
+
+[org/gnome/deja-dup/file]
+migrated=true
+
+[org/gnome/desktop/input-sources]
+sources=[('xkb', 'latam')]
+xkb-options=@as []
+
+[org/gnome/desktop/interface]
+gtk-im-module='gtk-im-context-simple'
+
+[org/gnome/desktop/notifications]
+application-children=['update-manager', 'firefox']
+
+[org/gnome/desktop/notifications/application/firefox]
+application-id='firefox.desktop'
+
+[org/gnome/desktop/notifications/application/update-manager]
+application-id='update-manager.desktop'
+
+[org/gnome/desktop/privacy]
+report-technical-problems=true
+
+[org/gnome/desktop/sound]
+allow-volume-above-100-percent=false
+
+[org/gnome/desktop/wm/keybindings]
+show-desktop=['<Primary><Alt>d']
+switch-applications=@as []
+switch-applications-backward=@as []
+switch-windows=['<Alt>Tab']
+switch-windows-backward=['<Shift><Alt>Tab']
+
+[org/gnome/evolution-data-server]
+migrated=true
+network-monitor-gio-name=''
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0]
+binding='<Primary><Alt>t'
+command='terminator'
+name='Terminal'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1]
+binding='<Primary><Alt>f'
+command='firefox'
+name='Firefox'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2]
+binding='Print'
+command='gnome-screenshot'
+name='Take screenshot'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3]
+binding='<Primary><Alt>g'
+command='google-chrome'
+name='Google'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4]
+binding='<Primary><Alt>v'
+command='code'
+name='Vscode'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5]
+binding='<Primary><Alt>o'
+command='osu'
+name='osu!'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6]
+binding='<Primary><Alt>w'
+command='gnome-weather'
+name='Weather'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom7]
+binding='<Primary><Alt>c'
+command='gnome-calendar'
+name='Calendar'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom8]
+binding='<Primary><Alt>m'
+command='mailspring'
+name='Mailspring'
+
+[org/gnome/shell]
+command-history=['codium ~/.dotfiles', 'codium']
+favorite-apps=['firefox.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Terminal.desktop']
+
+[org/gnome/system/location]
+enabled=false
+
+[org/gtk/settings/file-chooser]
+date-format='regular'
+location-mode='filename-entry'
+show-hidden=false
+show-size-column=true
+sidebar-width=211
+sort-column='name'
+sort-directories-first=false
+sort-order='ascending'
+window-position=(104, 27)
+window-size=(1231, 694)

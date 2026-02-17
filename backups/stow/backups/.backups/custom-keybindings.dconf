@@ -1,0 +1,24 @@
+[custom0]
+binding='<Primary><Alt>t'
+command='terminator'
+name='Terminal'
+
+[custom1]
+binding='<Primary><Alt>f'
+command='firefox'
+name='Firefox'
+
+[custom2]
+binding='Print'
+command='gnome-screenshot'
+name='Take screenshot'
+
+[custom3]
+binding='<Primary><Alt>g'
+command='google-chrome'
+name='Google'
+
+[custom4]
+binding='<Primary><Alt>v'
+command='code'
+name='Vscode'
