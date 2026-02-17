@@ -1,0 +1,244 @@
+# === Workflow helpers: open several apps for a given context (study / work / personal) ===
+# Customize paths, profile names, and apps to match your setup.
+
+# --- Study workflow: editor + folder in browser + calculator + optional bookmark links ---
+function study() {
+	echo "Opening study folder with editor..."
+	code ~/projects/study
+	sleep 2
+
+	open ~/projects/study
+
+	gnome-calculator &
+
+	# Optional: open browser with links from a file (create study/docs/bookmark_links.txt)
+	if [ -f ~/projects/study/docs/bookmark_links.txt ]; then
+		nohup google-chrome --profile-directory="Default" $(cat ~/projects/study/docs/bookmark_links.txt) >/dev/null 2>&1 &
+		sleep 2
+	fi
+}
+
+# Run a finish/cleanup script in your study automation folder (create study/automation/finish.sh)
+study_finish() {
+	pushd "$PWD" >/dev/null
+	target_dir="$HOME/projects/study/automation"
+	if [ -d "$target_dir" ]; then
+		cd "$target_dir" || return 1
+		if [ -x ./finish.sh ]; then
+			./finish.sh
+		else
+			echo "⚠️  finish.sh not found or not executable in $target_dir"
+		fi
+	else
+		echo "❌ Directory not found: $target_dir"
+	fi
+	popd >/dev/null
+}
+
+# --- University/course workflow: editor + Firefox profile for that context ---
+function university() {
+	echo "Opening university folder with editor..."
+	code ~/projects/university
+
+	sleep 2
+	echo "Opening university Firefox profile..."
+	nohup firefox -P University &
+}
+
+# --- Work workflow: SSH key for work GitHub, editor, Slack, Firefox work profile ---
+function work_github_login() {
+	echo "Logging into GitHub (work); enter passphrase if prompted..."
+	eval "$(ssh-agent -s)"
+	# Use your work SSH key path, e.g. ~/.ssh/id_work or ~/.ssh/id_ed25519_work
+	ssh-add "${WORK_SSH_KEY:-$HOME/.ssh/id_work}"
+	ssh -T git@github.com
+}
+
+function work_firefox() {
+	# Optional: extract URLs from Firefox "work" bookmark folder into work_links.txt
+	if [ -f ~/work_links.txt ]; then
+		nohup firefox --no-remote -P Work $(cat ~/work_links.txt) &
+	else
+		nohup firefox -P Work &
+	fi
+	sleep 2
+}
+
+function work() {
+	local repository="${1:-}"
+	work_github_login
+
+	echo "Opening work repo with editor..."
+	code ~/projects/work/${repository}
+
+	sleep 2
+	echo "Opening Slack..."
+	slack &
+	sleep 2
+	echo "Opening Firefox Work profile"
+	work_firefox
+}
+
+# --- Personal / focus workflow: editor + browser with a few personal tabs ---
+function personal() {
+	echo "Opening personal project with editor..."
+	code ~/projects/personal
+	sleep 2
+	# Customize URLs and Firefox profile name
+	nohup firefox 'https://example.com' -P default &
+}
+
+# --- Add your own workflow above; generic utilities follow below ---
+
+# Create a new directory and enter it
+function mkd() {
+	mkdir -p "$@" && cd "$_"
+}
+
+# make pdf from latex and open it
+function latex() {
+	local objname="${1%.*}"
+	local srcname="$objname.pdf"
+	pdflatex "${1}"
+	pdflatex "${1}"
+	open "$srcname"
+}
+
+# add a file and commit with a message
+function gacm() {
+	git add "$1"
+	git commit -m "$2"
+}
+
+# add a file, commit with a message, and push
+function gacmp() {
+	gacm "$1" "$2"
+	git push
+}
+
+# add a file, commit with a message, and push
+function gcmp() {
+	gcm "$1"
+	git push
+}
+
+# clone a repository and save the location to a file
+function gcl() {
+	git clone "$1"
+}
+
+# initialize an empty repository and save the location to a file
+function gi() {
+	git init
+	current_dir=$(pwd)
+	echo $current_dir
+	grep $current_dir ~/.git-repos-globally.txt &>/dev/null || echo $current_dir >>~/.git-repos-globally.txt
+}
+
+# find all repositories in this system
+function find-git() {
+	repos=~/.git-repos-globally.txt
+	if [ -f "$repos" ] && [ -s $repos ] && [ "$1" != '-f' ]; then
+		# repos file exists, is not empty, and the -f flag isn't being used
+		cat $repos
+		return 0
+	else
+		find ~ -name ".git" >~/.git-repos-globally.txt
+		cat $repos
+		return 127
+	fi
+}
+
+# get all status from git repos in some folder
+function find-git-status() {
+	current_dir=$(pwd)
+	no_repos_changed=true
+	if [ "$1" = "-f" ]; then
+		echo "Creating a repositories index from scratch"
+		find ~ -name ".git" >~/.git-repos-globally.txt
+	elif find-git &>/dev/null; then
+		echo "A repositories index has been found..."
+	else
+		echo "No repositores index found, creating one from scratch..."
+		find ~ -name ".git" >~/.git-repos-globally.txt
+	fi
+	repos=($(cat ~/.git-repos-globally.txt))
+	for d in $repos; do
+		cd $d/..
+		if ! git diff-index --quiet HEAD --; then
+			echo $(pwd):
+			gss
+			echo
+			no_repos_changed=false
+		fi
+	done
+	if $no_repos_changed; then
+		echo "No repos have been found with untracked files"
+	fi
+	cd $current_dir
+}
+
+# find names that contain string in name in current directory
+function findlike() {
+	find . -name "*$1*"
+}
+
+# change desktop background image
+function set-background-desktop() {
+	# to use add an image to below path and call
+	# set-background-desktop [name-of-image]
+	var="file://${HOME}/Pictures/desktop-wallpapers/$1"
+	echo $var
+	gsettings set org.gnome.desktop.background picture-uri "$var"
+}
+
+# change lockscreen background image
+function set-background-lockscreen() {
+	# to use add an image to below path and call
+	# set-background-lockscreen [name-of-image]
+	var="file://${HOME}/Pictures/desktop-wallpapers/$1"
+	echo $var
+	gsettings set org.gnome.desktop.screensaver picture-uri "$var"
+}
+
+# backup keybindings
+function backup-keybindings() {
+	dconf dump '/org/gnome/desktop/wm/keybindings/' >~/.dotfiles/backups/stow/backups/.backups/keybindings.dconf
+	dconf dump '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/' >~/.dotfiles/backups/stow/backups/.backups/custom-keybindings.dconf
+}
+
+# backup installed software
+function backup-installed-software() {
+	dpkg --get-selections | awk '{ print $1 }' >~/.dotfiles/backups/stow/backups/.backups/installed-software.log
+}
+
+# backup entire settings
+function backup-system() {
+	dconf dump / >~/.dotfiles/backups/stow/backups/.backups/full-backup
+}
+
+# backup crontabs
+function backup-crontab() {
+	crontab -l >~/.dotfiles/backups/periodic-backup/crontabs/.crontabs/crontab.save
+}
+
+# create a backup of codium keybindings and settings
+function backup-codium() {
+	codium --list-extensions >~/.dotfiles/backups/periodic-backup/codium/extensions_list.txt
+	cp ~/.config/VSCodium/User/{keybindings,settings}.json ~/.dotfiles/backups/periodic-backup/codium
+}
+
+# do a full backup
+function backup-full() {
+	backup-keybindings
+	backup-installed-software
+	backup-system
+	backup-crontab
+	backup-codium
+}
+
+
+# cat and less function
+function cless() {
+	cat "$1" | less
+}

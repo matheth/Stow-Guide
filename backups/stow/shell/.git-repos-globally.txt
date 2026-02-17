@@ -1,0 +1,5 @@
+# Git repos index for find-git / find-git-status
+# Add paths to .git directories (one per line), or leave empty to let find-git populate from $HOME.
+# Example (replace with your paths):
+# $HOME/some-project/.git
+# $HOME/Desktop/my-repo/.git
