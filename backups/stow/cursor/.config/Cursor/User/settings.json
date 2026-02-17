@@ -1,0 +1,362 @@
+{
+    "markdown.copyFiles.destination": {
+        "**/*": "images/${fileName}"
+    },
+    "tailwindCSS.includeLanguages": {
+        "html": "html",
+        "javascript": "javascript",
+        "css": "css"
+    },
+    "editor.quickSuggestions": {
+        "strings": true
+    },
+    "workbench.sideBar.location": "left",
+    "eslint.enable": false,
+    "eslint.validate": [
+        "typescript",
+        "typescriptreact"
+    ],
+    "editor.wordWrap": "on",
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "powershell.enableProfileLoading": false,
+    "editor.codeActionsOnSave": {},
+    "autoimport.filesToScan": "**/*.{ts,tsx,js,jsx}",
+    "diffEditor.wordWrap": "on",
+    "editor.tabSize": 2,
+    "liveServer.settings.CustomBrowser": "chrome",
+    "workbench.startupEditor": "newUntitledFile",
+    "workbench.editorAssociations": {
+        "*.ipynb": "jupyter.notebook.ipynb"
+    },
+    "explorer.confirmDelete": false,
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "typescript.updateImportsOnFileMove.enabled": "always",
+    "diffEditor.ignoreTrimWhitespace": false,
+    "[html]": {
+        "editor.defaultFormatter": "vscode.html-language-features"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[json]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "files.associations": {
+        "*.erb": "erb",
+        "*.ptex": "latex"
+    },
+    "[erb]": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "aliariff.vscode-erb-beautify"
+    },
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.colorTheme": "Abyss",
+    "gitlens.advanced.messages": {
+        "suppressGitMissingWarning": true,
+        "suppressGitVersionWarning": true,
+        "suppressImproperWorkspaceCasingWarning": true
+    },
+    "git.confirmSync": false,
+    "debug.javascript.usePreview": true,
+    "liveServer.settings.donotShowInfoMsg": true,
+    "git.ignoreRebaseWarning": true,
+    "git.autofetch": true,
+    "explorer.confirmDragAndDrop": false,
+    "rainbow_csv.rbql_with_headers_by_default": true,
+    "prettier.tabWidth": 2,
+    "files.defaultLanguage": "${activeEditorLanguage}",
+    "[markdown]": {
+        "editor.wordWrap": "on",
+        "editor.quickSuggestions": {
+            "comments": "off",
+            "strings": "off",
+            "other": "off"
+        }
+    },
+    "python.formatting.provider": "black",
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "prettier.configPath": "",
+    "security.workspace.trust.untrustedFiles": "open",
+    "git.enableSmartCommit": true,
+    "[javascriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "terminal.integrated.enableMultiLinePasteWarning": false,
+    "terminal.integrated.commandsToSkipShell": [
+        "language-julia.interrupt"
+    ],
+    "[python]": {
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    "jupyter.askForKernelRestart": false,
+    "remote.SSH.remotePlatform": {
+        "20.237.203.148": "linux",
+        "ibx-gpu-vm-3.westus2.cloudapp.azure.com": "linux",
+        "20.73.187.55": "linux",
+        "gpu-vm-3": "linux",
+        "gpu-vm": "linux",
+        "gpu-vm-3-eu": "linux"
+    },
+    "editor.accessibilitySupport": "off",
+    "extensions.ignoreRecommendations": true,
+    "workbench.editor.empty.hint": "hidden",
+    "python.defaultInterpreterPath": "C:\\Python39\\python.exe",
+    "notebook.lineNumbers": "on",
+    "[latex]": {
+        "editor.defaultFormatter": "James-Yu.latex-workshop"
+    },
+    "latex-workshop.latex.outDir": "./build/",
+    "latex-workshop.latex.build.forceRecipeUsage": false,
+    "latex-workshop.message.latexlog.exclude": [
+        "Reference.*undefined"
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk",
+            "tools": [
+                "latexmk"
+            ]
+        },
+        {
+            "name": "latexmk (latexmkrc)",
+            "tools": [
+                "latexmk_rconly"
+            ]
+        },
+        {
+            "name": "latexmk (lualatex)",
+            "tools": [
+                "lualatexmk"
+            ]
+        },
+        {
+            "name": "latexmk (xelatex)",
+            "tools": [
+                "xelatexmk"
+            ]
+        },
+        {
+            "name": "pdflatex -> bibtex -> pdflatex * 2",
+            "tools": [
+                "pdflatex",
+                "bibtex",
+                "pdflatex",
+                "pdflatex"
+            ]
+        },
+        {
+            "name": "Compile Rnw files",
+            "tools": [
+                "rnw2tex",
+                "latexmk"
+            ]
+        },
+        {
+            "name": "Compile Jnw files",
+            "tools": [
+                "jnw2tex",
+                "latexmk"
+            ]
+        },
+        {
+            "name": "Compile Pnw files",
+            "tools": [
+                "pnw2tex",
+                "latexmk"
+            ]
+        },
+        {
+            "name": "tectonic",
+            "tools": [
+                "tectonic"
+            ]
+        }
+    ],
+    "latex-workshop.latex.tools": [
+        {
+            "name": "parse_variables",
+            "command": "C:\\Python39\\python.exe",
+            "args": [
+                "parse_variables.py",
+                "%DOCFILE%.tex"
+            ]
+        },
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-pdf",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "lualatexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-lualatex",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "xelatexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-xelatex",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "latexmk_rconly",
+            "command": "latexmk",
+            "args": [
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "pdflatex",
+            "command": "pdflatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "bibtex",
+            "command": "bibtex",
+            "args": [
+                "%DOCFILE%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "rnw2tex",
+            "command": "Rscript",
+            "args": [
+                "-e",
+                "knitr::opts_knit$set(concordance = TRUE); knitr::knit('%DOCFILE_EXT%')"
+            ],
+            "env": {}
+        },
+        {
+            "name": "jnw2tex",
+            "command": "julia",
+            "args": [
+                "-e",
+                "using Weave; weave(\"%DOC_EXT%\", doctype=\"tex\")"
+            ],
+            "env": {}
+        },
+        {
+            "name": "jnw2texminted",
+            "command": "julia",
+            "args": [
+                "-e",
+                "using Weave; weave(\"%DOC_EXT%\", doctype=\"texminted\")"
+            ],
+            "env": {}
+        },
+        {
+            "name": "pnw2tex",
+            "command": "pweave",
+            "args": [
+                "-f",
+                "tex",
+                "%DOC_EXT%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "pnw2texminted",
+            "command": "pweave",
+            "args": [
+                "-f",
+                "texminted",
+                "%DOC_EXT%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "tectonic",
+            "command": "tectonic",
+            "args": [
+                "--synctex",
+                "--keep-logs",
+                "%DOC%.tex"
+            ],
+            "env": {}
+        }
+    ],
+    "accessibility.signals.progress": {
+        "sound": "off"
+    },
+    "python.createEnvironment.trigger": "off",
+    "terminal.integrated.cursorStyle": "line",
+    "window.customTitleBarVisibility": "auto",
+    "[shellscript]": {
+        "editor.defaultFormatter": "foxundermoon.shell-format"
+    },
+    "[fish]": {
+        "editor.defaultFormatter": "bmalehorn.vscode-fish"
+    },
+    "editor.minimap.enabled": false,
+    "[dotenv]": {
+        "editor.defaultFormatter": "foxundermoon.shell-format"
+    },
+    "[ignore]": {
+        "editor.defaultFormatter": "foxundermoon.shell-format"
+    },
+    "git.openRepositoryInParentFolders": "always",
+    "[javascript]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    },
+    "latex-workshop.formatting.latex": "latexindent",
+    "[c]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools"
+    },
+    "[pascal]": {
+        "editor.defaultFormatter": "alefragnani.pascal-formatter"
+    },
+    "github.copilot.enable": {
+        "*": false,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false
+    },
+    "gitlens.ai.model": "vscode",
+    "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+    "files.hotExit": "onExitAndWindowClose",
+    "window.restoreWindows": "preserve",
+    "[csharp]": {
+        "editor.defaultFormatter": "csharpier.csharpier-vscode"
+    },
+    "cursor.cpp.disabledLanguages": [
+        "plaintext",
+        "markdown",
+        "scminput"
+    ],
+    "terminal.integrated.defaultProfile.linux": "zsh",
+    "update.releaseTrack": "prerelease"
+}
